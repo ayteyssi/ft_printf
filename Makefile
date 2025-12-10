@@ -12,6 +12,7 @@ SRCS = 	mandatory/ft_printf.c		\
 		mandatory/ft_putchar.c		\
 		mandatory/ft_putstr.c		\
 		mandatory/ft_putnbr_base.c	\
+		mandatory/ft_printf_utils.c	\
 
 OBJS = ${SRCS:.c=.o}
 
