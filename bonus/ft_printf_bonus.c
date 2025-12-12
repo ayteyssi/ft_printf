@@ -5,38 +5,65 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/10 18:42:04 by ayteyssi          #+#    #+#             */
-/*   Updated: 2025/12/10 18:42:10 by ayteyssi         ###   ########.fr       */
+/*   Created: 2025/12/03 19:44:57 by ayteyssi          #+#    #+#             */
+/*   Updated: 2025/12/12 11:06:36 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
-int	ft_print(const char *str, va_list args)
+static int	print_arg(const char *conv, va_list args)
 {
-	int		i;
-	char	flag[2];
-
-	i = 0;
-	flag[1] = '\0';
-	while (str[i] != '\0')
-	{
-		
-		i++;
-	}
-	
+	if (*conv == 'c')
+		return (ft_putchar(va_arg(args, int)));
+	if (*conv == 's')
+		return (manage_str(args));
+	if (*conv == 'p')
+		return (manage_pointer(args));
+	if (*conv == 'd' || *conv == 'i')
+		return (manage_int(args, conv - 1));
+	if (*conv == 'u')
+		return (ft_putnbr_base(va_arg(args, unsigned int), "0123456789"));
+	if (*conv == 'x' || *conv == 'X')
+		return (manage_hexa(args, conv - 1));
+	if (*conv == '%')
+		return (ft_putchar('%'));
+	return (0);
 }
 
-int ft_printf(const char *str, ...)
+static int	ft_output(const char *str, va_list args)
 {
-	int		res;
+	int	i;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] == '%')
+		{
+			i++;
+			if (str[i] == ' ' || str[i] == '+' || str[i] == '#')
+				i++;
+			count += print_arg(&str[i], args);
+		}
+		else
+			count += ft_putchar(str[i]);
+		i++;
+	}
+	return (count);
+}
+
+int	ft_printf(const char *str, ...)
+{
+	int		count;
 	va_list	args;
 
 	if (str == NULL)
 		return (-1);
-	res = 0;
+	count = 0;
 	va_start(args, str);
-	res = ft_print(str, args);
+	count = ft_output(str, args);
 	va_end(args);
-	return (res);
+	return (count);
 }

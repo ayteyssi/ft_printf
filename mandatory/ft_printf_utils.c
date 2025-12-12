@@ -6,7 +6,7 @@
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 19:37:03 by ayteyssi          #+#    #+#             */
-/*   Updated: 2025/12/10 19:55:50 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2025/12/11 12:55:04 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	manage_pointer(va_list args)
 	if (pointer == NULL)
 		return (ft_putstr("(nil)"));
 	count = ft_putstr("0x");
-	count += ft_putnbr_base((long int)pointer, "0123456789abcdef");
+	count += ft_putnbr_base((__int128_t)pointer, "0123456789abcdef");
 	return (count);
 }
 
