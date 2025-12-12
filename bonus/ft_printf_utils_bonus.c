@@ -6,7 +6,7 @@
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 19:37:03 by ayteyssi          #+#    #+#             */
-/*   Updated: 2025/12/12 11:04:00 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:32:51 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	manage_hexa(va_list args, const char *flags)
 
 	nbr = va_arg(args, unsigned int);
 	count = 0;
-	if (*flags == '#')
+	if (*flags == '#' && nbr > 0)
 	{
 		flags++;
 		if (*flags == 'x')
@@ -50,6 +50,8 @@ int	manage_hexa(va_list args, const char *flags)
 		else
 			count += ft_putstr("0X");
 	}
+	else
+		flags++;
 	if (*flags == 'x')
 		count += ft_putnbr_base(nbr, "0123456789abcdef");
 	else

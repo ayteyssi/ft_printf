@@ -6,7 +6,7 @@
 /*   By: ayteyssi <ayteyssi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 19:44:54 by ayteyssi          #+#    #+#             */
-/*   Updated: 2025/12/11 12:54:46 by ayteyssi         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:42:17 by ayteyssi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include <stdarg.h>
 # include "../libft/libft.h"
 
-int	ft_printf(const char *str, ...);
+int	ft_printf(const char *str, ...) __attribute__((format(printf, 1, 2)));
 int	ft_putchar(char c);
 int	ft_putstr(char *str);
 int	ft_putnbr_base(__int128_t nbr, const char *base);
