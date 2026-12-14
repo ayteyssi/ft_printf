@@ -1,0 +1,7 @@
+*a.out
+*test*
+*main.c
+*.o
+*.d
+*libft.a
+*libftprintf.a

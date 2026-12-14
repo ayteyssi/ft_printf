@@ -122,7 +122,7 @@ int main(void)
 ```
 ### ✔ Compile it with:
 
-```gcc main.c libftprintf.a```
+```cc main.c libftprintf.a```
 
 ---
 ## 📚 Resources
